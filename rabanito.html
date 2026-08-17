@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Rabanito 💕</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Georgia', serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 30px 20px;
+      background: linear-gradient(180deg, #0a0a14 0%, #121225 35%, #080815 100%);
+      color: #e0e0e0;
+      position: relative;
+      overflow-x: hidden;
+    }
+    h1 {
+      font-size: 1.9rem;
+      text-align: center;
+      color: #c9b8ff;
+      text-shadow: 0 0 15px rgba(138, 113, 255, 0.4), 0 0 30px rgba(138, 113, 255, 0.2);
+      margin-bottom: 25px;
+      letter-spacing: 1px;
+      line-height: 1.5;
+      max-width: 600px;
+    }
+    .knight-img {
+      width: 180px;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 25px rgba(138, 113, 255, 0.25);
+      border: 2px solid #2a2a4a;
+      object-fit: cover;
+    }
+    .knight-small {
+      width: 100px;
+      height: auto;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 10px rgba(138, 113, 255, 0.3));
+    }
+    .knight-final {
+      width: 120px;
+      height: auto;
+      margin-top: 30px;
+      filter: drop-shadow(0 0 12px rgba(138, 113, 255, 0.2));
+    }
+    .photo-img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 12px;
+      border: 2px solid #3a3a5c;
+      box-shadow: 0 0 20px rgba(58, 58, 92, 0.3);
+      margin-bottom: 35px;
+      object-fit: cover;
+    }
+    video {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 12px;
+      border: 2px solid #3a3a5c;
+      box-shadow: 0 0 20px rgba(58, 58, 92, 0.3);
+      margin-bottom: 25px;
+    }
+    #heartBtn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 20px;
+      transition: transform 0.3s ease;
+    }
+    #heartIcon {
+      width: 80px;
+      height: 80px;
+      filter: drop-shadow(0 0 10px rgba(255, 107, 157, 0.5));
+      transition: all 0.3s ease;
+    }
+    #loveMsg {
+      margin-top: 15px;
+      font-size: 1.3rem;
+      color: #ff8fab;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.5s ease;
+      text-shadow: 0 0 15px rgba(255, 143, 171, 0.4);
+    }
+    .footer-fade {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: linear-gradient(to top, rgba(10,10,20,0.9), transparent);
+      pointer-events: none;
+    }
+  </style>
+<base target="_blank">
+</head>
+<body>
+
+  <!-- Imagen del caballero arriba -->
+  <img class="knight-img" src="https://kimi-web-img.kimi.ai/img/static.wikia.nocookie.net/b945a8f2f3bb8687562597e2f872c7303bd96a56" alt="Hollow Knight">
+
+  <!-- Mensaje principal -->
+  <h1>✨ Te quiero mucho Rabanito, cuídate, Dios te bendiga. Te quiere tu compa pesito. MUAK&lt;3 ✨</h1>
+
+  <!-- Video local -->
+  <video controls>
+    <source src="rabanote.mp4" type="video/mp4">
+    Tu navegador no soporta videos.
+  </video>
+
+  <!-- Caballero decorativo -->
+  <img class="knight-small" src="https://kimi-web-img.kimi.ai/img/static.wikia.nocookie.net/2b861043ed91260c474784134515f22f461ecb42" alt="Hollow Knight chibi">
+
+  <!-- Foto local -->
+  <img class="photo-img" src="rabano.jpg" alt="Foto de Rabanito">
+
+  <!-- Corazón interactivo -->
+  <button id="heartBtn" onclick="handleHeartClick()">
+    <svg id="heartIcon" viewBox="0 0 24 24" fill="none" stroke="#ff6b9d" stroke-width="2">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+  </button>
+
+  <p id="loveMsg">💕 i love u 💕</p>
+
+  <!-- Caballero al final -->
+  <img class="knight-final" src="https://kimi-web-img.kimi.ai/img/mediaproxy.tvtropes.org/24096c8d4a3fa99f85ee79d85fb47bfdc0d0a5ca.png" alt="Hollow Knight final">
+
+  <!-- Decoración -->
+  <div class="footer-fade"></div>
+
+  <script>
+    let clicked = false;
+    function handleHeartClick() {
+      const heart = document.getElementById('heartIcon');
+      const msg = document.getElementById('loveMsg');
+      const btn = document.getElementById('heartBtn');
+
+      if (!clicked) {
+        heart.style.fill = '#ff6b9d';
+        heart.style.stroke = '#ff8fab';
+        heart.style.filter = 'drop-shadow(0 0 20px rgba(255, 107, 157, 0.8))';
+        heart.style.transform = 'scale(1.2)';
+        msg.style.opacity = '1';
+        msg.style.transform = 'translateY(0)';
+        btn.style.transform = 'scale(0.95)';
+        setTimeout(() => { btn.style.transform = 'scale(1)'; }, 150);
+        clicked = true;
+      } else {
+        heart.style.fill = 'none';
+        heart.style.stroke = '#ff6b9d';
+        heart.style.filter = 'drop-shadow(0 0 10px rgba(255, 107, 157, 0.5))';
+        heart.style.transform = 'scale(1)';
+        msg.style.opacity = '0';
+        msg.style.transform = 'translateY(10px)';
+        clicked = false;
+      }
+    }
+  </script>
+
+</body>
+</html>
